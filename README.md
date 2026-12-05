@@ -17,7 +17,7 @@ AI가 만든 코드와 답변에서 AI-Slop을 줄이기 위한 스킬 모음입
 
 | 스킬 | 하는 일 |
 |---|---|
-| `improve-codebase-architecture` | 중복 구현과 얕은 모듈을 찾아 더 작은 인터페이스 뒤로 묶을 후보(deepening)를 도식과 함께 보고합니다. 결과: `ARCHITECTURE_AUDIT.md` |
+| `improve-codebase-architecture` | 중복 구현과 얕은 모듈을 찾아 더 작은 인터페이스 뒤로 묶을 후보(deepening)를 도식과 함께 보고합니다. 결과: 대화에서는 HTML 보고서, CI이거나 CI용 파일로 달라고 하면 `ARCHITECTURE_AUDIT.md` |
 | `tech-debt-audit` | 저장소 전체를 9개 관점(구조 부패, 일관성, 타입, 테스트, 의존성, 성능, 오류 처리, 보안, 문서)으로 감사합니다. 모든 발견에 `파일:줄`, 심각도, 수고가 붙습니다. 결과: `TECH_DEBT_AUDIT.md` |
 | `resolve-audit` | 위 두 감사 결과(GitHub 이슈)를 PR 하나로 해결합니다. 발견 하나에 커밋 하나, 커밋 메시지에 감사 ID가 들어갑니다. |
 | `tdd` | `resolve-audit`에서 동작이 바뀌는 수정이 나오면 테스트부터 쓰게 합니다(red → green). |
@@ -41,13 +41,24 @@ AI가 만든 코드와 답변에서 AI-Slop을 줄이기 위한 스킬 모음입
 
 ## 쓰는 법
 
-예방 스킬은 따로 부를 필요 없이 코드 작업 중에 자동으로 켜집니다. `ponytail-review`만 예외로, 커밋이나 PR 전에 "이 변경 리뷰해 줘"라고 직접 부릅니다.
+### 변경 하나를 만들 때 (예방)
 
-청소는 이 순서로 돌립니다.
+`ponytail-review`만 직접 부르고 나머지는 자동으로 켜집니다.
 
-1. "이 저장소 아키텍처 리뷰해 줘" → `improve-codebase-architecture`
-2. "기술 부채 감사해 줘" → `tech-debt-audit`
-3. 두 결과를 GitHub 이슈 하나로 올린 뒤 "이슈 #N 감사 결과 해결해 줘" → `resolve-audit` (필요하면 `tdd`를 알아서 씁니다)
+1. 코드를 쓰는 동안: `karpathy-guidelines`
+2. 커밋이나 PR 직전에 "이 변경 리뷰해 줘": `ponytail-review`. 지적을 고치면 코드가 바뀌므로 검증보다 먼저 합니다.
+3. "완료", "통과"라고 말하기 직전: `verification-before-completion`
+4. 커밋 메시지나 PR 본문을 쓸 때: `unslop`
+
+### 쌓인 slop을 치울 때 (청소)
+
+1. "이 저장소 아키텍처 리뷰해 줘. CI용으로 `ARCHITECTURE_AUDIT.md`에 써 줘" → `improve-codebase-architecture`. 파일로 달라고 하지 않으면 HTML 보고서만 나와서 다음 단계가 결과를 읽지 못합니다.
+2. "기술 부채 감사해 줘" → `tech-debt-audit`. `ARCHITECTURE_AUDIT.md`의 "Fine as is" 목록에 있는 모듈은 다시 지적하지 않으므로 아키텍처 리뷰 다음에 돌립니다.
+3. 두 파일의 내용을 GitHub 이슈 하나(본문이나 댓글)로 올립니다.
+4. "이슈 #N 감사 결과 해결해 줘" → `resolve-audit`. 발견을 A(동작 변경), B(순수 리팩터), C(설정·타입·의존성)로 나눈 표를 보여 주고 확인을 기다린 뒤 A → B → C 순서로 고칩니다. A는 `tdd`로 테스트부터 씁니다. 끝나면 PR을 만들어 이슈에 연결합니다.
+5. 머지 전에 그 PR을 `ponytail-review`로 리뷰합니다.
+
+이 저장소에는 감사를 주기적으로 돌리는 워크플로가 없어서, 청소는 직접 부를 때만 돌아갑니다.
 
 ## 업데이트
 

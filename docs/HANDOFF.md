@@ -1,6 +1,6 @@
 # 인계 메모
 
-claude.ai 대화에서 만든 이 저장소를 Claude Code에서 이어서 작업하기 위한 메모입니다. 작업을 시작할 때 "다음 할 일"부터 확인하고, 끝날 때 이 파일을 갱신하세요. 마지막 갱신: 2026-11-26.
+claude.ai 대화에서 만든 이 저장소를 Claude Code에서 이어서 작업하기 위한 메모입니다. 작업을 시작할 때 "다음 할 일"부터 확인하고, 끝날 때 이 파일을 갱신하세요. 마지막 갱신: 2026-12-05.
 
 ## 왜 만들었나
 
@@ -37,6 +37,7 @@ AI가 만든 코드와 답변의 AI-Slop을 줄이고 싶어서 스킬을 모으
 - [x] **GitHub에 올리기.** 2026-11-24 push 완료.
 - [x] **버전 워크플로 확인.** 첫 push에서 성공, `chore(version): 1.0.1` 커밋 생성.
 - [ ] **claude.ai에 등록.** Customize → Plugins → Personal plugins의 + → Add marketplace → `ZaMan0806/all-for-one-harness` (사용자가 직접)
+- [x] **스킬 작동 순서 정리.** 2026-12-05 README "쓰는 법"에 반영. 대화형 아키텍처 리뷰는 `ARCHITECTURE_AUDIT.md`를 쓰지 않아서, 리뷰를 부를 때 파일로 달라고 하도록 적었습니다.
 - [ ] **청소 흐름 시험.** 실제 프로젝트 하나에서 `improve-codebase-architecture` → `tech-debt-audit` → 결과를 GitHub 이슈로 → `resolve-audit` 순서로 돌려 보고, 불편한 점을 스킬에 반영.
 
 - [ ] **리뷰 지적 반영.** (1) 가져온 스킬을 이 저장소에서 고칠 때 출처 갱신·`LICENSE` 원작자 줄 유지 규칙이 `AGENTS.md`에서 빠짐. (2) `tdd`가 청소 그룹인데 karpathy 예외 문단에 없음: 예방으로 옮길지 예외에 넣을지 결정. (3) `.claude/CLAUDE.md`가 `AGENTS.md` 규칙 두 줄을 중복.
